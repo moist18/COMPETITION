@@ -1,0 +1,106 @@
+================================================================================
+                    PENJELASAN COMPUTER VISION - DETEKSI WARNA
+================================================================================
+
+5. PENJELASAN KODE
+================================================================================
+
+5.1. Fungsi cv2.inRange
+------------------------
+Fungsi inti yang mengubah gambar menjadi hitam putih (binary mask).
+
+  • Putih = Pixel yang masuk dalam rentang warna yang diminta
+  • Hitam = Pixel lainnya (di luar rentang)
+
+5.2. Operasi Morfologi (erode & dilate)
+----------------------------------------
+Digunakan untuk membersihkan dan memperbaiki mask hasil deteksi.
+
+  a) Erode (Pengikisan)
+     - Mengikis noise kecil (titik-titik putih sampah)
+     - Menghilangkan detail kecil yang tidak diinginkan
+
+  b) Dilate (Penebalan)
+     - Menebalkan kembali objek utama
+     - Menutup lubang-lubang kecil pada objek
+     - Mengembalikan ukuran objek yang terkikis
+
+5.3. Fungsi findContours
+-------------------------
+Menemukan garis luar (kontur) dari area putih pada Mask.
+Menghasilkan daftar semua objek yang terdeteksi.
+
+5.4. Fungsi max(contours)
+--------------------------
+Mengambil HANYA objek terbesar dari semua kontur yang ditemukan.
+
+Alasan penting:
+  • Menghindari kebingungan robot akibat noise warna kecil di latar belakang
+  • Fokus pada objek target utama
+
+
+6. TANTANGAN DI LAPANGAN (ASV CONTEXT)
+================================================================================
+
+Saat diterapkan pada kapal ASV di danau/kolam, metode deteksi warna sederhana
+akan menghadapi beberapa tantangan:
+
+6.1. Pantulan Air (Reflection)
+------------------------------
+Masalah:
+  Air bisa memantulkan warna bola, menciptakan "bola hantu" di bawah objek asli.
+
+Solusi:
+  • Batasi area deteksi menggunakan Region of Interest (ROI)
+  • Filter berdasarkan aspek rasio bentuk objek
+  • Analisis posisi vertikal objek
+
+6.2. Perubahan Cahaya Matahari
+-------------------------------
+Masalah:
+  Warna merah saat mendung berbeda dengan saat terik.
+  Nilai HSV berubah sesuai kondisi pencahayaan.
+
+Solusi:
+  • Kalibrasi nilai HSV lower dan upper langsung di lokasi (lapangan)
+  • Lakukan kalibrasi sebelum lomba/misi dimulai
+  • Gunakan adaptive thresholding jika memungkinkan
+
+6.3. Objek Distraksi
+--------------------
+Masalah:
+  Ada objek lain dengan warna serupa (misal: orang berbaju merah di pinggir kolam).
+
+Solusi:
+  • Filter berdasarkan ukuran menggunakan cv2.contourArea
+  • Tentukan threshold ukuran minimum dan maksimum
+  • Abaikan objek yang terlalu besar atau terlalu kecil
+
+
+7. TUGAS PRAKTIKUM MAHASISWA
+================================================================================
+
+Langkah 1: Eksperimen Dasar
+----------------------------
+  1. Jalankan kode yang telah diberikan
+  2. Cari benda berwarna MERAH dan HIJAU di sekitar Anda
+  3. Arahkan benda tersebut ke kamera
+  4. Amati hasil deteksi
+
+Langkah 2: Modifikasi untuk Warna BIRU
+---------------------------------------
+TUGAS:
+  Modifikasi kode untuk mendeteksi warna BIRU.
+  Anda harus mencari tahu berapa nilai Lower dan Upper HSV untuk warna biru.
+
+CLUE:
+  • Hue untuk biru biasanya di sekitar 100-120
+  • Eksperimen dengan nilai Saturation dan Value yang sesuai
+  • Gunakan trackbar untuk fine-tuning nilai HSV
+
+Tips:
+  • Mulai dengan range yang lebar, kemudian persempit
+  • Perhatikan kondisi pencahayaan ruangan
+  • Catat nilai HSV yang berhasil untuk referensi
+
+================================================================================
